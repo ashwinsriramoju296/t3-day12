@@ -50,4 +50,4 @@ Expected: 22 passed.
 
 Saved skill applied: ponytail (kept each product to one dashboard plus tests).
 Thinking skills used (per product): First-principles, Systems, Data-driven, Constraint analysis, Trade-off prioritisation.
-MCPs used: GitHub, Kaggle, Tavily, Notion, Google Sheets, Linear, Jira, Slack. Not used: Gmail, Google Drive, Canva, Gumroad, Whop, HubSpot, Firecrawl, Google Docs, Google Calendar, Google Tasks, Discord, Figma, Instagram, LinkedIn, Reddit, YouTube, Nasa, Neon, Roboflow, Sentry, Grafana, PostHog, Outlook, Hugging Face, Adafruit IO, Docker Hub, GitLab, Jira already used. (Reason: not needed for code/test delivery this day.)
+MCPs used: GitHub, Notion, Google Sheets, Linear, Jira, Slack. Not used: Gmail, Google Drive, Canva, Gumroad, Whop, HubSpot, Firecrawl, Google Docs, Google Calendar, Google Tasks, Discord, Figma, Instagram, LinkedIn, Reddit, YouTube, Nasa, Neon, Roboflow, Sentry, Grafana, PostHog, Outlook, Hugging Face, Adafruit IO, Docker Hub, GitLab, Kaggle, Tavily, Google Analytics. (Reason: not needed for code/test delivery this day.)
