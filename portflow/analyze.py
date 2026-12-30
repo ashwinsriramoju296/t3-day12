@@ -4,13 +4,14 @@ Data source: Kaggle dsfoxx/worlds-largest-container-ports (ports.csv).
 Units: TEU (twenty-foot equivalent units) per year.
 """
 import csv
+import gzip
 import os
 
-DEFAULT_DATA = os.path.join(os.path.dirname(__file__), "..", "data", "ports.csv")
+DEFAULT_DATA = os.path.join(os.path.dirname(__file__), "..", "data", "ports.csv.gz")
 
 
 def load_rows(path=DEFAULT_DATA):
-    with open(path, newline="", encoding="utf-8") as f:
+    with gzip.open(path, "rt", newline="", encoding="utf-8") as f:
         rows = list(csv.DictReader(f))
     for r in rows:
         r["rank"] = int(r["rank"])

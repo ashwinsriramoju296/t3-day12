@@ -4,15 +4,16 @@ Data source: IEA Monthly Electricity Statistics (Kaggle ccanb23/iea-monthly-elec
 filtered to COUNTRY == 'Italy'. Units: GWh.
 """
 import csv
+import gzip
 import os
 
-DEFAULT_DATA = os.path.join(os.path.dirname(__file__), "..", "data", "italy_electricity.csv")
+DEFAULT_DATA = os.path.join(os.path.dirname(__file__), "..", "data", "italy_electricity.csv.gz")
 
 RENEWABLE_PRODUCTS = {"Hydro", "Wind", "Solar", "Geothermal", "Combustible renewables", "Other renewables", "Other renewables aggregated"}
 
 
 def load_rows(path=DEFAULT_DATA):
-    with open(path, newline="", encoding="utf-8") as f:
+    with gzip.open(path, "rt", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 

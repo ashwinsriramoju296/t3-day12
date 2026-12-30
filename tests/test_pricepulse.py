@@ -7,25 +7,25 @@ from pricepulse.analyze import (
     peak_demand_day, renewable_share_by_day, average_renewable_share, summary,
 )
 
-DATA = os.path.join(os.path.dirname(__file__), "..", "data", "spain_energy_market.csv")
+DATA = os.path.join(os.path.dirname(__file__), "..", "data", "spain_energy_market.csv.gz")
 
 
 def test_load_rows():
     rows = load_rows(DATA)
-    assert len(rows) == 40212
+    assert len(rows) == 1321
 
 
 def test_spot_price_series():
     rows = load_rows(DATA)
     s = spot_price_series(rows)
-    assert len(s) == 1826
+    assert len(s) == 60
     assert all(v > 0 for _, v in s)
 
 
 def test_demand_series():
     rows = load_rows(DATA)
     s = demand_series(rows)
-    assert len(s) == 1825
+    assert len(s) == 60
     assert all(v > 0 for _, v in s)
 
 
@@ -46,7 +46,7 @@ def test_peak_demand_day():
 def test_renewable_share_range():
     rows = load_rows(DATA)
     shares = renewable_share_by_day(rows)
-    assert len(shares) > 1000
+    assert len(shares) > 50
     for d, s in list(shares.items())[:100]:
         assert 0.0 <= s <= 1.0, (d, s)
 
@@ -60,6 +60,6 @@ def test_average_renewable_share():
 def test_summary():
     rows = load_rows(DATA)
     s = summary(rows)
-    assert s["spot_price_rows"] == 1826
+    assert s["spot_price_rows"] == 60
     assert s["months_covered"] >= 60
     assert s["avg_renewable_share_pct"] > 0

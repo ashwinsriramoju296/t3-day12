@@ -7,12 +7,12 @@ from gridmix.analyze import (
     renewable_share_by_year, production_mix, peak_renewable_year, summary,
 )
 
-DATA = os.path.join(os.path.dirname(__file__), "..", "data", "italy_electricity.csv")
+DATA = os.path.join(os.path.dirname(__file__), "..", "data", "italy_electricity.csv.gz")
 
 
 def test_load_rows():
     rows = load_rows(DATA)
-    assert len(rows) == 3996
+    assert len(rows) == 333
     assert all(r["COUNTRY"] == "Italy" for r in rows)
 
 

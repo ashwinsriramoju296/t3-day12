@@ -7,7 +7,7 @@ from portflow.analyze import (
     top10_share_pct, country_totals, summary,
 )
 
-DATA = os.path.join(os.path.dirname(__file__), "..", "data", "ports.csv")
+DATA = os.path.join(os.path.dirname(__file__), "..", "data", "ports.csv.gz")
 
 
 def test_load_rows():

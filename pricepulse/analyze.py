@@ -4,15 +4,16 @@ Data source: Kaggle manualrg/spanish-electricity-market-demand-gen-price
 (spain_energy_market.csv). Units: MWh for energy, EUR/MWh for spot price.
 """
 import csv
+import gzip
 import os
 
-DEFAULT_DATA = os.path.join(os.path.dirname(__file__), "..", "data", "spain_energy_market.csv")
+DEFAULT_DATA = os.path.join(os.path.dirname(__file__), "..", "data", "spain_energy_market.csv.gz")
 
 RENEWABLE_NAMES = {"Generación programada PBF Eólica", "Generación programada PBF Solar fotovoltaica"}
 
 
 def load_rows(path=DEFAULT_DATA):
-    with open(path, newline="", encoding="utf-8") as f:
+    with gzip.open(path, "rt", newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -44,6 +45,7 @@ def peak_demand_day(rows):
 
 
 def renewable_share_by_day(rows):
+    # Build per-date totals for renewable generation vs total programmed generation.
     total_by_date = {}
     renewable_by_date = {}
     for r in rows:
