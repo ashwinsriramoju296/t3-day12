@@ -25,7 +25,7 @@ Date: 2026-12-30. Country cycle continues from day 11: Italy, Spain, Netherlands
 - Country: Netherlands
 - Pricing: EUR 129 per month (annual EUR 1,290)
 - Dataset: World's Largest Container Ports (Kaggle `dsfoxx/worlds-largest-container-ports`, file `ports.csv`), top 50 ports by TEU. Source timestamp: dataset last updated 2026-07-12. Local file: `data/ports.csv.gz` (50 rows).
-- Key insight: Rotterdam ranks 11th globally with 14.2M TEU and 2.7% year-over-year growth; the top 10 ports hold 62% of top-50 throughput.
+- Key insight: Rotterdam ranks 11th globally with 14.2M TEU and 2.7% year-over-year growth; the top 10 ports hold 50.4% of top-50 throughput.
 - Code: `portflow/analyze.py`. Tests: `tests/test_portflow.py` (8 tests).
 
 ## Run tests
@@ -51,4 +51,3 @@ Expected: 22 passed.
 Saved skill applied: ponytail (kept each product to one dashboard plus tests).
 Thinking skills used (per product): First-principles, Systems, Data-driven, Constraint analysis, Trade-off prioritisation.
 MCPs used: GitHub, Kaggle, Tavily, Notion, Google Sheets, Linear, Jira, Slack. Not used: Gmail, Google Drive, Canva, Gumroad, Whop, HubSpot, Firecrawl, Google Docs, Google Calendar, Google Tasks, Discord, Figma, Instagram, LinkedIn, Reddit, YouTube, Nasa, Neon, Roboflow, Sentry, Grafana, PostHog, Outlook, Hugging Face, Adafruit IO, Docker Hub, GitLab, Jira already used. (Reason: not needed for code/test delivery this day.)
-PY
